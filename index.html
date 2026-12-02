@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zach Polson</title>
+<style>
+:root{--ink:#141414;--muted:#606060;--line:#e4e4e4;--serif:'Bodoni MT',Didot,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:36px 16px 32px;text-align:center} .name{font-family:var(--serif);font-weight:700;font-size:clamp(44px,8vw,76px);letter-spacing:-3.8px;line-height:1.1;margin:0}
+nav{display:flex;justify-content:center;gap:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav a{font-size:13px;padding:14px 5px;text-decoration:none;color:#777;border-bottom:2px solid transparent}nav a.active{color:#111;border-bottom-color:#111;font-weight:600}a:focus-visible{outline:2px solid #b72226;outline-offset:4px}
+main{width:100%;max-width:1000px;margin:0 auto;padding:40px 30px;flex:1}h2,h3{font-family:var(--serif);color:#111}h2{font-size:clamp(38px,6vw,60px);letter-spacing:-2.8px;line-height:1.02;font-weight:400;margin:12px 0 16px}h3{font-size:29px;letter-spacing:-1.2px;margin:0;font-weight:600}p{font-size:13px;line-height:1.75;color:var(--muted);max-width:550px;margin:0 0 18px}.eyebrow{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#777}.hero{padding:6px 0 30px;border-bottom:1px solid #ddd}.section{display:flex;justify-content:space-between;align-items:center;margin:26px 0 18px}.link{color:#222;font-size:11px;text-decoration:none;padding:6px 0}.link:hover{color:#b72226}.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:23px}footer{border-top:1px solid var(--line);padding:18px 30px;display:flex;justify-content:space-between;color:#777;font-size:10px;gap:12px}[hidden]{display:none!important}
+@media(max-width:480px){main{padding:30px 20px}.name{letter-spacing:-2px}footer{padding:16px 20px}nav{gap:26px}h2{letter-spacing:-1.8px}}
+</style>
+</head>
+<body>
+<header><h1 class="name">Zach Polson</h1></header>
+<nav aria-label="Main navigation"><a href="#home" class="active" aria-current="page">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+<main>
+<section id="home">
+<div class="hero"><div class="eyebrow">Research &amp; analysis</div><h2>Making sense of<br><strong>the numbers.</strong></h2></div>
+<div class="section"><h3>Selected projects.</h3><a class="link" href="#projects">View all projects &rarr;</a></div>
+<div class="projects-grid"><!-- Add featured projects here. --></div>
+</section>
+<section id="projects" hidden>
+<div class="eyebrow">Research archive</div><h2><strong>Projects.</strong></h2>
+<div class="projects-grid"><!-- Add projects here. --></div>
+</section>
+<section id="about" hidden>
+<div class="eyebrow">About</div><h2><strong>Zach Polson.</strong></h2>
+<p>My interests lie at the intersection of mathematics, statistics, economics, and international affairs.</p>
+<p>This portfolio brings together my independent research and quantitative projects.</p>
+<div class="section"><h3>Research interests.</h3></div>
+<p>Applied statistics<br>Political economy<br>Emerging markets and sovereign debt<br>Data visualization</p>
+</section>
+</main>
+<footer><span>&copy; 2026 Zach Polson</span><span>Research &amp; Statistics</span></footer>
+<script>
+function showPage(){
+ const pages=['home','projects','about'];
+ const requested=location.hash.slice(1);
+ const page=pages.includes(requested)?requested:'home';
+ pages.forEach(id=>{document.getElementById(id).hidden=id!==page;});
+ document.querySelectorAll('nav a').forEach(link=>{const active=link.hash==='#'+page;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+}
+window.addEventListener('hashchange',showPage);showPage();
+</script>
+</body>
+</html>
